@@ -1,0 +1,111 @@
+patients = []
+
+# Diagnose function (Knowledge Base + Inference Engine)
+def diagnose(symptoms):
+    fever = cough = fatigue = headache = stomach = 0
+
+    for s in symptoms:
+        s = s.lower().strip()
+        if "fever" in s:
+            fever += 1
+        if "cough" in s or "couph" in s:
+            cough += 1
+        if "fatigue" in s:
+            fatigue += 1
+        if "headache" in s:
+            headache += 1
+        if "stomach" in s:
+            stomach += 1
+
+    print(f"Debug - Symptom Counts: Fever={fever}, Cough={cough}, Fatigue={fatigue}, Headache={headache}, Stomach={stomach}")
+
+    # Rules
+    if fever and cough and fatigue:
+        return "Influenza (Flu)", "Dr. Sharma", "Paracetamol, Cough Syrup"
+
+    elif fever and headache:
+        return "Migraine or Viral Fever", "Dr. Gupta", "Ibuprofen"
+
+    elif stomach and fatigue:
+        return "Gastritis or Food Poisoning", "Dr. Patel", "Antacid, Fluids"
+
+    elif cough and fatigue:
+        return "Common Cold", "Dr. Singh", "Cough Drops, Rest"
+
+    elif fever and stomach:
+        return "Possible Stomach Infection or Fever", "Dr. Patel", "Antacid, Paracetamol"
+
+    elif cough:
+        return "Mild Cough", "Dr. Singh", "Cough Drops"
+
+    else:
+        return "Consult specialist", "Not Assigned", "Not Prescribed"
+
+
+# Add patient
+def add_patient():
+    name = input("Enter patient name: ")
+    age = int(input("Enter age: "))
+    symptoms_input = input("Enter symptoms (comma separated): ")
+
+    symptoms = [s.strip() for s in symptoms_input.split(",")]
+
+    diagnosis, doctor, medicine = diagnose(symptoms)
+
+    patient = {
+        "name": name,
+        "age": age,
+        "symptoms": symptoms,
+        "diagnosis": diagnosis,
+        "doctor": doctor,
+        "medicine": medicine
+    }
+
+    patients.append(patient)
+
+    print("\nPatient Added Successfully!")
+    display_patient(patient)
+
+
+# Display single patient
+def display_patient(p):
+    print("\nPatient Name:", p["name"])
+    print("Age:", p["age"])
+    print("Symptoms:", ", ".join(p["symptoms"]))
+    print("Diagnosis:", p["diagnosis"])
+    print("Doctor:", p["doctor"])
+    print("Medicine:", p["medicine"])
+
+
+# Display all patients
+def display_all():
+    if not patients:
+        print("No patients available.")
+        return
+
+    print("\n--- All Patients ---")
+    for p in patients:
+        display_patient(p)
+
+
+# Main program
+while True:
+    print("\n===== HOSPITAL EXPERT SYSTEM =====")
+    print("1. Add Patient")
+    print("2. View Patients")
+    print("3. Exit")
+
+    choice = input("Enter choice: ")
+
+    if choice == '1':
+        add_patient()
+
+    elif choice == '2':
+        display_all()
+
+    elif choice == '3':
+        print("Exiting system...")
+        break
+
+    else:
+        print("Invalid choice!")
